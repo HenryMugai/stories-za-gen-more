@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kibao Analytics</title>
+
+<link rel="stylesheet" href="/assets/css/analytics.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="analytics-page">
+
+<!-- ================= NAV ================= -->
+<header class="top-nav">
+
+    <div class="nav-left">
+        <img src="/assets/images/images.webp" class="nav-logo">
+        <span class="nav-title">Kibao Admin</span>
+    </div>
+
+    <div class="nav-links">
+        <a href="/admin">Dashboard</a>
+        <a href="/admin/submissions">Submissions</a>
+        <a href="/admin/analytics" class="active">Analytics</a>
+    </div>
+
+    <div class="nav-right">
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <a href="/admin/logout" class="logout-btn">Logout</a>
+    </div>
+
+</header>
+
+<!-- MOBILE -->
+<div class="mobile-menu" id="mobileMenu">
+    <a href="/admin">Dashboard</a>
+    <a href="/admin/submissions">Submissions</a>
+    <a href="/admin/analytics">Analytics</a>
+</div>
+
+<main class="analytics-container">
+
+<!-- ================= HEADER ================= -->
+<section class="header-block">
+    <h1>Campaign Performance</h1>
+    <p>Clear view of user progression and engagement</p>
+</section>
+
+<!-- ================= KPI ================= -->
+<section class="kpi-row">
+
+    <div class="kpi">
+        <h2>{{ sessions }}</h2>
+        <p>Total Users</p>
+    </div>
+
+    <div class="kpi">
+        <h2>{{ submissions }}</h2>
+        <p>Completed Entries</p>
+    </div>
+
+    <div class="kpi highlight">
+        <h2>{{ conversion }}%</h2>
+        <p>Conversion Rate</p>
+    </div>
+
+    <div class="kpi">
+        <h2>{{ events }}</h2>
+        <p>Total Interactions</p>
+    </div>
+
+</section>
+
+<!-- ================= INSIGHT ================= -->
+<section class="insight-box">
+
+{% set biggest_drop = 0 %}
+{% set drop_label = "" %}
+
+{% for i in range(1, steps|length) %}
+    {% set prev = steps[i-1].users %}
+    {% set curr = steps[i].users %}
+    {% if prev > 0 %}
+        {% set drop = ((prev - curr) / prev * 100) %}
+        {% if drop > biggest_drop %}
+            {% set biggest_drop = drop %}
+            {% set drop_label = steps[i].label %}
+        {% endif %}
+    {% endif %}
+{% endfor %}
+
+<div class="insight">
+    <h3>📊 Key Insight</h3>
+
+    {% if conversion >= 50 %}
+        <p class="good">Strong conversion rate — campaign is performing well.</p>
+    {% else %}
+        <p class="warn">Conversion below optimal — opportunity to improve user journey.</p>
+    {% endif %}
+
+    {% if biggest_drop > 0 %}
+        <p>Largest drop-off occurs at <strong>{{ drop_label }}</strong> ({{ biggest_drop|round(1) }}%).</p>
+    {% endif %}
+</div>
+
+</section>
+
+<!-- ================= JOURNEY BREAKDOWN ================= -->
+<section class="section">
+
+    <div class="section-head">
+        <h2>Journey Breakdown</h2>
+        <p>User progression across stages</p>
+    </div>
+
+    <div class="step-list">
+
+        {% for step in steps %}
+        <div class="step-item">
+
+            <!-- LEFT -->
+            <div class="step-left">
+                <h4>{{ step.label }}</h4>
+                <span>{{ step.percent_total }}% of users</span>
+            </div>
+
+            <!-- BAR -->
+            <div class="step-bar">
+                <div class="step-fill" style="width: {{ step.percent_total }}%"></div>
+            </div>
+
+            <!-- RIGHT (CLEAN) -->
+            <div class="step-right">
+                <strong>{{ step.users }}</strong>
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<!-- ================= CHART ================= -->
+<section class="section">
+
+    <div class="section-head">
+        <h2>Stage Performance</h2>
+        <p>User volume across journey stages</p>
+    </div>
+
+    <canvas id="chart"></canvas>
+
+</section>
+
+</main>
+
+<script>
+
+const ctx = document.getElementById("chart");
+const gradient = ctx.getContext("2d").createLinearGradient(0, 0, 0, 400);
+gradient.addColorStop(0, "#EE2737");
+gradient.addColorStop(1, "#2b6cff");
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: [{% for step in steps %}"{{ step.label }}",{% endfor %}],
+        datasets: [{
+            data: [{% for step in steps %}{{ step.users }},{% endfor %}],
+            backgroundColor: gradient,
+            borderRadius: 10
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: false }
+        },
+        scales: {
+            x: { grid: { display: false } },
+            y: { beginAtZero: true }
+        }
+    }
+});
+
+/* MOBILE MENU */
+const toggle = document.getElementById("menuToggle");
+const menu = document.getElementById("mobileMenu");
+
+toggle.addEventListener("click", () => {
+    menu.classList.toggle("show");
+});
+
+</script>
+
+</body>
+</html>

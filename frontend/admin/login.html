@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kibao Admin Login</title>
+
+<link rel="stylesheet" href="/assets/css/admin.css">
+<link rel="icon" href="/assets/images/images.webp">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body class="admin-auth">
+
+<!-- 🔥 BACKGROUND -->
+<div class="auth-bg"></div>
+<div class="auth-overlay"></div>
+
+<!-- 🔥 LOGIN CARD -->
+<div class="login-wrapper">
+
+    <div class="login-card">
+
+        <!-- LOGO -->
+        <div class="login-logo">
+            <img src="/assets/images/images.webp" alt="Kibao Logo">
+        </div>
+
+        <!-- TITLE -->
+        <h2 class="login-title">Admin Access</h2>
+        <p class="login-subtext">Sign in to manage Kibao Experience</p>
+
+        <!-- ERROR -->
+        {% if error %}
+            <div class="login-error">{{ error }}</div>
+        {% endif %}
+
+        <!-- FORM -->
+        <form method="POST" class="login-form">
+
+            <!-- EMAIL -->
+            <div class="form-group">
+                <label>Email Address</label>
+                <input 
+                    type="email" 
+                    name="email" 
+                    placeholder="admin@kibao.com"
+                    required
+                >
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="form-group">
+                <label>Password</label>
+                <input 
+                    type="password" 
+                    name="password" 
+                    placeholder="Enter your password"
+                    required
+                >
+            </div>
+
+            <!-- BUTTON -->
+            <button type="submit" class="login-btn">
+                Login
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

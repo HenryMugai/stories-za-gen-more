@@ -1,0 +1,648 @@
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ================= ROOT ================= */
+:root {
+    --red: #EE2737;
+    --blue: #2b6cff;
+    --white: #ffffff;
+}
+
+/* ================= BODY ================= */
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    overflow-y: auto;
+    color: var(--white);
+}
+
+
+
+/* 🔥 FIX CLICK BLOCKING */
+.bg-overlay,
+.overlay,
+.product {
+    pointer-events: none;
+}
+
+/* ENSURE INTERACTIVE ELEMENTS ARE ABOVE */
+.card,
+.option,
+#nextBtn {
+    position: relative;
+    z-index: 50;
+}
+
+
+
+.alt-btn {
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    background: #444;
+    color: white;
+    margin-top: 10px;
+}
+
+
+/* ================= BACKGROUND ================= */
+.bg-overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url('/assets/images/kibao vodka.png') center/cover no-repeat;
+    filter: blur(6px) brightness(0.85);
+    z-index: 0;
+}
+
+.overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    z-index: 1;
+}
+
+/* ================= LOGO ================= */
+.logo {
+    position: fixed;
+    top: 12px;
+    left: 16px;
+    z-index: 20;
+}
+
+.logo img {
+    height: 34px;
+}
+
+/* ================= PRODUCTS ================= */
+.product {
+    position: fixed;
+    width: 85px;
+    opacity: 0.35;
+    z-index: 2;
+}
+
+.product-right { right: 10px; top: 10px; }
+.product-left { left: 10px; bottom: 10px; }
+
+/* ================= WRAPPER ================= */
+.wrapper {
+    position: relative;
+    z-index: 10;
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 16px;
+}
+
+/* ================= CARD ================= */
+.card {
+    width: 100%;
+    max-width: 420px;
+
+    padding: 16px;
+    border-radius: 18px;
+
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(14px);
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ================= PROGRESS ================= */
+.progress {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.progress-bar {
+    height: 4px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--red), var(--blue));
+    border-radius: 10px;
+}
+
+#stepLabel {
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+/* ================= STEP ================= */
+.step {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.step.active {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* ================= TEXT ================= */
+.gradient-text {
+    background: linear-gradient(90deg, var(--red), var(--blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.step-desc {
+    font-size: 13px;
+    opacity: 0.85;
+}
+
+.fun-tag {
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: linear-gradient(90deg, rgba(238,39,55,0.2), rgba(43,108,255,0.2));
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ================= OPTIONS ================= */
+.options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.option {
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.08);
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 13px;
+}
+
+.option:hover {
+    transform: scale(1.03);
+}
+
+.option.active {
+    background: linear-gradient(135deg, var(--red), var(--blue));
+    box-shadow: 0 0 12px rgba(238,39,55,0.4);
+}
+
+/* ================= INPUTS ================= */
+textarea, input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    font-size: 13px;
+
+    background: rgba(255,255,255,0.08);
+    color: white;
+}
+
+/* ================= PHOTO SECTION ================= */
+.photo-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* CAMERA */
+#camera {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    background: black;
+}
+
+/* CAPTURE BUTTON */
+#captureBtn {
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    background: var(--red);
+    color: white;
+    font-weight: 600;
+}
+
+/* PREVIEW (FIXED - NO OVERLAY) */
+.preview-box {
+    width: 100%;
+    display: none;
+}
+
+.preview-box.show {
+    display: block;
+}
+
+/* CANVAS */
+#finalCanvas {
+    width: 100%;
+    border-radius: 10px;
+    background: #000;
+}
+
+
+/* ================= PHOTO UX UPGRADE ================= */
+
+.preview-box {
+    width: 100%;
+    display: none;
+    margin-bottom: 10px;
+}
+
+.preview-box img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.preview-box.show {
+    display: block;
+}
+
+/* CAMERA IMPROVED */
+#camera {
+    width: 100%;
+    height: 180px;
+    border-radius: 12px;
+    object-fit: cover;
+    background: black;
+}
+
+/* BUTTON GROUP */
+.photo-actions {
+    display: flex;/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ================= ROOT ================= */
+:root {
+    --red: #EE2737;
+    --blue: #2b6cff;
+    --white: #ffffff;
+}
+
+/* ================= BODY ================= */
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    overflow-y: auto;
+    color: var(--white);
+}
+
+/* ================= BACKGROUND ================= */
+.bg-overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url('/assets/images/kibao vodka.png') center/cover no-repeat;
+    filter: blur(6px) brightness(0.75);
+    z-index: 0;
+}
+
+.overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.45);
+    z-index: 1;
+}
+
+/* 🔥 FIX CLICK BLOCKING */
+.bg-overlay,
+.overlay,
+.product {
+    pointer-events: none;
+}
+
+/* ================= LOGO ================= */
+.logo {
+    position: fixed;
+    top: 14px;
+    left: 16px;
+    z-index: 20;
+}
+
+.logo img {
+    height: 36px;
+}
+
+/* ================= WRAPPER ================= */
+.wrapper {
+    position: relative;
+    z-index: 10;
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 18px;
+}
+
+/* ================= CARD ================= */
+.card {
+    width: 100%;
+    max-width: 420px;
+
+    padding: 18px;
+    border-radius: 20px;
+
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(14px);
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* ================= PROGRESS ================= */
+.progress {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.progress-bar {
+    height: 4px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--red), var(--blue));
+    border-radius: 10px;
+}
+
+#stepLabel {
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+/* ================= STEP ================= */
+.step {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.step.active {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ================= HEADINGS ================= */
+.step h2 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* ================= OPTIONS ================= */
+.options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.option {
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.08);
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 13px;
+}
+
+.option:hover {
+    transform: scale(1.03);
+}
+
+.option.active {
+    background: linear-gradient(135deg, var(--red), var(--blue));
+    box-shadow: 0 0 12px rgba(238,39,55,0.4);
+}
+
+/* ================= INPUTS ================= */
+textarea, input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    font-size: 13px;
+
+    background: rgba(255,255,255,0.08);
+    color: white;
+}
+
+textarea {
+    min-height: 100px;
+}
+
+/* ================= PHOTO SECTION ================= */
+
+/* PREVIEW */
+.preview-box {
+    width: 100%;
+    display: none;
+}
+
+.preview-box.show {
+    display: block;
+}
+
+.preview-box img {
+    width: 100%;
+    border-radius: 12px;
+}
+
+/* CAMERA */
+#camera {
+    width: 100%;
+    height: 170px;
+    border-radius: 12px;
+    object-fit: cover;
+    background: black;
+}
+
+/* BUTTON GROUP */
+.photo-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.photo-actions button {
+    flex: 1;
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    background: linear-gradient(90deg, var(--red), var(--blue));
+    color: white;
+    font-weight: 600;
+}
+
+/* FILE INPUT */
+#uploadPhoto {
+    margin-top: 10px;
+}
+
+/* DEFAULT BUTTON */
+#defaultImageBtn {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    background: #444;
+    color: white;
+}
+
+/* ================= NEXT BUTTON ================= */
+#nextBtn {
+    width: 100%;
+    max-width: 420px;
+    margin-top: 14px;
+
+    padding: 16px;
+    border-radius: 25px;
+    border: none;
+
+    background: linear-gradient(90deg, var(--red), var(--blue));
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* ================= ANIMATION ================= */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:768px) {
+
+    .wrapper {
+        justify-content: flex-start;
+        padding-top: 70px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    #camera {
+        height: 150px;
+    }
+
+    .step h2 {
+        font-size: 16px;
+    }
+}
+    gap: 10px;
+}
+
+.photo-actions button {
+    flex: 1;
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    background: linear-gradient(90deg, var(--red), var(--blue));
+    color: white;
+    font-weight: 600;
+}
+
+/* FILE INPUT */
+#uploadPhoto {
+    margin-top: 10px;
+}
+
+/* ================= ACTIONS ================= */
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.actions button {
+    flex: 1;
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#downloadBtn {
+    background: #00c853;
+    color: white;
+}
+
+#shareBtn {
+    background: var(--blue);
+    color: white;
+}
+
+/* ================= NEXT BUTTON ================= */
+#nextBtn {
+    width: 100%;
+    max-width: 420px;
+    margin-top: 12px;
+
+    padding: 14px;
+    border-radius: 25px;
+    border: none;
+
+    background: linear-gradient(90deg, var(--red), var(--blue));
+    color: white;
+    font-weight: 600;
+}
+
+/* STATES */
+#nextBtn.disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+#nextBtn.enabled {
+    opacity: 1;
+}
+
+/* ================= ANIMATION ================= */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:768px) {
+
+    .wrapper {
+        justify-content: flex-start;
+        padding-top: 70px;
+    }
+
+    .card {
+        padding: 14px;
+    }
+
+    #camera {
+        height: 140px;
+    }
+}

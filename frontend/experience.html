@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kibao Experience</title>
+
+<link rel="stylesheet" href="/assets/css/experience.css">
+<link rel="icon" href="/assets/images/images.webp">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- 🔥 BACKGROUND -->
+<div class="bg-overlay"></div>
+<div class="overlay"></div>
+
+<!-- LOGO -->
+<div class="logo">
+    <img src="/assets/images/images.webp">
+</div>
+
+<!-- OPTIONAL FLOATING PRODUCTS -->
+<img src="/assets/images/Kibao Logo.pdf.png" class="product product-right">
+<img src="/assets/images/Kibao Gin Logo.png" class="product product-left">
+
+<div class="wrapper">
+
+    <div class="card">
+
+        <!-- PROGRESS -->
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+            <span id="stepLabel">Step 1 of 4</span>
+        </div>
+
+        <div id="steps">
+
+            <!-- STEP 1 -->
+            <div class="step active" data-step="1">
+                <h2>Set Your Kibao Vibe 🔥</h2>
+                <div class="options">
+                    <div class="option">💥 Bold</div>
+                    <div class="option">🚀 Fearless</div>
+                    <div class="option">🌊 Chill</div>
+                    <div class="option">⚡ Energetic</div>
+                </div>
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="step" data-step="2">
+                <h2>What defines you?</h2>
+                <div class="options">
+                    <div class="option">🌍 Adventurous</div>
+                    <div class="option">🔥 Unstoppable</div>
+                    <div class="option">🎨 Creative</div>
+                    <div class="option">🎯 Driven</div>
+                </div>
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="step" data-step="3">
+                <h2>Your Kibao Story 🍸</h2>
+
+                <textarea id="storyInput" placeholder="Tell your story..."></textarea>
+                <input type="text" id="nameInput" placeholder="Your name">
+                <input type="tel" id="phoneInput" placeholder="Phone number">
+            </div>
+
+            <!-- STEP 4 -->
+            <div class="step" data-step="4">
+
+                <h2>Add Your Photo</h2>
+
+                <div class="preview-box" id="previewBox">
+                    <img id="previewImage">
+                </div>
+
+                <video id="camera" autoplay playsinline></video>
+
+                <div class="photo-actions">
+                    <button id="cameraBtn">Open Camera</button>
+                    <button id="captureBtn">Capture</button>
+                </div>
+
+                <input type="file" id="uploadPhoto" accept="image/*">
+
+                <button id="defaultImageBtn">Use Brand Background</button>
+
+            </div>
+
+        </div>
+    </div>
+
+    <button id="nextBtn">Next</button>
+</div>
+
+<script>
+let sessionToken = null;
+
+async function initSession() {
+    let token = localStorage.getItem("sessionToken");
+    if (token) return token;
+
+    const res = await fetch("/api/start-session", { method: "POST" });
+    const data = await res.json();
+
+    localStorage.setItem("sessionToken", data.session_token);
+    return data.session_token;
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+
+    sessionToken = await initSession();
+
+    let currentStep = 1;
+    let answers = {};
+    let imageData = null;
+
+    const DEFAULT_IMAGE = "/assets/images/landing.jpeg";
+
+    const steps = document.querySelectorAll(".step");
+    const nextBtn = document.getElementById("nextBtn");
+    const progressBar = document.getElementById("progressBar");
+    const stepLabel = document.getElementById("stepLabel");
+
+    const previewBox = document.getElementById("previewBox");
+    const previewImage = document.getElementById("previewImage");
+
+    const video = document.getElementById("camera");
+    let stream = null;
+
+    /* OPTIONS */
+    document.querySelectorAll(".option").forEach(option => {
+        option.onclick = function () {
+            const step = parseInt(this.closest(".step").dataset.step);
+            answers[step] = this.innerText;
+
+            this.parentElement.querySelectorAll(".option")
+                .forEach(o => o.classList.remove("active"));
+
+            this.classList.add("active");
+        };
+    });
+
+    /* CAMERA */
+    document.getElementById("cameraBtn").onclick = async () => {
+        stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: "user" }
+        });
+        video.srcObject = stream;
+    };
+
+    document.getElementById("captureBtn").onclick = () => {
+        if (!stream) return;
+
+        const canvas = document.createElement("canvas");
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(video, 0, 0);
+
+        imageData = canvas.toDataURL("image/png");
+
+        previewImage.src = imageData;
+        previewBox.style.display = "block";
+
+        stream.getTracks().forEach(t => t.stop());
+    };
+
+    /* UPLOAD */
+    document.getElementById("uploadPhoto").onchange = e => {
+        const file = e.target.files[0];
+        const reader = new FileReader();
+
+        reader.onload = () => {
+            imageData = reader.result;
+            previewImage.src = imageData;
+            previewBox.style.display = "block";
+        };
+
+        reader.readAsDataURL(file);
+    };
+
+    /* DEFAULT */
+    document.getElementById("defaultImageBtn").onclick = () => {
+        imageData = DEFAULT_IMAGE;
+        previewImage.src = DEFAULT_IMAGE;
+        previewBox.style.display = "block";
+    };
+
+    /* 🔥 FIXED POSTER GENERATOR (LOGOS GUARANTEED) */
+    async function generatePoster(imageSrc, story, name) {
+
+        const loadImage = (src) => new Promise((resolve) => {
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+            img.onload = () => resolve(img);
+            img.src = src;
+        });
+
+        const [bg, logoLeft, logoRight] = await Promise.all([
+            loadImage(imageSrc),
+            loadImage("/assets/images/Kibao Gin Logo.png"),
+            loadImage("/assets/images/Kibao Logo.pdf.png")
+        ]);
+
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+
+        canvas.width = 1080;
+        canvas.height = 1920;
+
+        // BACKGROUND
+        ctx.drawImage(bg, 0, 0, canvas.width, canvas.height);
+
+        // GRADIENT
+        const gradient = ctx.createLinearGradient(0, canvas.height, 0, 0);
+        gradient.addColorStop(0, "rgba(0,0,0,0.9)");
+        gradient.addColorStop(0.5, "rgba(238,39,55,0.4)");
+        gradient.addColorStop(1, "rgba(43,108,255,0.3)");
+
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // LOGOS (NOW GUARANTEED)
+        ctx.drawImage(logoLeft, 40, 40, 220, 120);
+        ctx.drawImage(logoRight, canvas.width - 260, 40, 220, 120);
+
+        // TEXT
+        ctx.fillStyle = "#fff";
+        ctx.textAlign = "center";
+
+        ctx.font = "bold 52px Poppins";
+        wrapText(ctx, story, canvas.width / 2, canvas.height - 300, 900, 60);
+
+        ctx.font = "36px Poppins";
+        ctx.fillText(`— ${name}`, canvas.width / 2, canvas.height - 150);
+
+        ctx.fillStyle = "#ff4d5a";
+        ctx.fillText("#StoryZaGenMore   #Kibao", canvas.width / 2, canvas.height - 80);
+
+        return canvas.toDataURL("image/png");
+    }
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+        const words = text.split(" ");
+        let line = "";
+        let lines = [];
+
+        for (let n = 0; n < words.length; n++) {
+            const testLine = line + words[n] + " ";
+            if (ctx.measureText(testLine).width > maxWidth) {
+                lines.push(line);
+                line = words[n] + " ";
+            } else {
+                line = testLine;
+            }
+        }
+
+        lines.push(line);
+
+        lines.forEach((l, i) => {
+            ctx.fillText(l.trim(), x, y + (i * lineHeight));
+        });
+    }
+
+    /* NEXT */
+    nextBtn.onclick = async () => {
+
+        if ((currentStep === 1 || currentStep === 2) && !answers[currentStep]) {
+            return alert("Select option");
+        }
+
+        if (currentStep === 3) {
+            const story = document.getElementById("storyInput").value.trim();
+            if (story.length < 5) return alert("Write story");
+        }
+
+        if (currentStep < 4) {
+            steps[currentStep - 1].classList.remove("active");
+            currentStep++;
+            steps[currentStep - 1].classList.add("active");
+
+            progressBar.style.width = `${(currentStep/4)*100}%`;
+            stepLabel.innerText = `Step ${currentStep} of 4`;
+            return;
+        }
+
+        nextBtn.innerText = "Submitting...";
+
+        const storyVal = document.getElementById("storyInput").value;
+        const nameVal = document.getElementById("nameInput").value;
+
+        let finalImage = imageData || DEFAULT_IMAGE;
+
+        finalImage = await generatePoster(finalImage, storyVal, nameVal);
+
+        await fetch("/api/submit", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                session_token: sessionToken,
+                answers,
+                story: storyVal,
+                name: nameVal,
+                phone: document.getElementById("phoneInput").value,
+                image: finalImage
+            })
+        });
+
+        localStorage.setItem("kibaoData", JSON.stringify({
+            story: storyVal,
+            name: nameVal
+        }));
+
+        localStorage.setItem("kibaoImage", finalImage);
+
+        window.location.href = "/result";
+    };
+
+});
+</script>
+
+</body>
+</html>

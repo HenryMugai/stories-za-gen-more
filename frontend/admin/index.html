@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kibao Admin Dashboard</title>
+
+<link rel="stylesheet" href="/assets/css/admin.css">
+<link rel="stylesheet" href="/assets/css/dashboard.css">
+<link rel="icon" href="/assets/images/images.webp">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body class="admin-dashboard">
+
+<!-- 🔥 TOP NAV -->
+<header class="top-nav">
+
+    <div class="nav-left">
+        <img src="/assets/images/images.webp" class="nav-logo">
+        <span class="nav-title">Kibao Admin</span>
+    </div>
+
+    <!-- DESKTOP NAV -->
+    <div class="nav-links">
+        <a href="/admin" class="active">Dashboard</a>
+        <a href="/admin/submissions">Submissions</a>
+        <a href="/admin/analytics">Analytics</a>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="nav-right">
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <a href="/admin/logout" class="logout-btn">Logout</a>
+    </div>
+
+</header>
+
+<!-- 🔥 MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+    <a href="/admin">Dashboard</a>
+    <a href="/admin/submissions">Submissions</a>
+    <a href="/admin/analytics">Analytics</a>
+</div>
+
+<!-- 🔥 MAIN CONTENT -->
+<main class="main-content">
+
+    <div class="page-header">
+        <h1>Dashboard Overview</h1>
+        <p>Monitor sessions, submissions and engagement</p>
+    </div>
+
+    <!-- STATS -->
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <h3>{{ sessions }}</h3>
+            <p>Sessions</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ submissions }}</h3>
+            <p>Submissions</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ photos }}</h3>
+            <p>Photos</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ conversion }}%</h3>
+            <p>Conversion</p>
+        </div>
+
+    </section>
+
+    <!-- RECENT STORIES -->
+    <section class="recent-section">
+
+        <div class="section-header">
+            <h2>Recent Stories</h2>
+            <span class="sub-text">Latest user generated content</span>
+        </div>
+
+        <div class="stories-grid">
+
+            {% for item in recent %}
+            <div class="story-card">
+
+                {% if item.file_path %}
+                    <img src="/{{ item.file_path }}">
+                {% endif %}
+
+                <div class="story-overlay">
+                    <p>{{ item.story_text }}</p>
+                    <span>— {{ item.display_name }}</span>
+                </div>
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+const toggle = document.getElementById("menuToggle");
+const menu = document.getElementById("mobileMenu");
+
+toggle.addEventListener("click", () => {
+    menu.classList.toggle("show");
+});
+</script>
+
+</body>
+</html>

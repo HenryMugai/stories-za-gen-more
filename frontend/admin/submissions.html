@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Submissions</title>
+
+<link rel="stylesheet" href="/assets/css/admin.css">
+<link rel="stylesheet" href="/assets/css/dashboard.css">
+<link rel="icon" href="/assets/images/images.webp">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body class="admin-light">
+
+<!-- TOP NAV -->
+<header class="top-nav light">
+
+    <div class="nav-left">
+        <img src="/assets/images/images.webp" class="nav-logo">
+        <span class="nav-title">Kibao Admin</span>
+    </div>
+
+    <div class="nav-links">
+        <a href="/admin">Dashboard</a>
+        <a href="/admin/submissions" class="active">Submissions</a>
+        <a href="/admin/analytics">Analytics</a>
+    </div>
+
+    <div class="nav-right">
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <a href="/admin/logout" class="logout-btn">Logout</a>
+    </div>
+
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+    <a href="/admin">Dashboard</a>
+    <a href="/admin/submissions">Submissions</a>
+    <a href="/admin/analytics">Analytics</a>
+</div>
+
+<main class="main-light">
+
+    <div class="page-header">
+        <h1>All Submissions</h1>
+        <p>Browse and manage all user stories</p>
+    </div>
+
+    <div class="submissions-grid">
+
+        {% for item in submissions %}
+        <div class="submission-card">
+
+            <div class="image-box">
+                {% if item.file_path %}
+                    <img src="/{{ item.file_path }}">
+                {% else %}
+                    <div class="no-image">No Image</div>
+                {% endif %}
+            </div>
+
+            <div class="content">
+
+                <p class="story">{{ item.story_text }}</p>
+
+                <span class="name">— {{ item.display_name }}</span>
+
+            </div>
+
+            <form method="POST" action="/admin/delete-submission/{{ item.id }}">
+                <button class="delete-btn" onclick="return confirm('Delete this submission?')">
+                    Delete
+                </button>
+            </form>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+</main>
+
+<script>
+const toggle = document.getElementById("menuToggle");
+const menu = document.getElementById("mobileMenu");
+
+toggle.addEventListener("click", () => {
+    menu.classList.toggle("show");
+});
+</script>
+
+</body>
+</html>

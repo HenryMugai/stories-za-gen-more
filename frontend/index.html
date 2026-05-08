@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kibao Experience</title>
+
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+
+<link rel="icon" href="/assets/images/images.webp">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Anton&display=swap" rel="stylesheet">
+</head>
+
+<body class="landing">
+
+<!-- LOADER -->
+<div id="loader">
+    <img src="/assets/images/images.webp" class="loader-logo">
+</div>
+
+<!-- MAIN -->
+<div id="main-content">
+
+    <div class="bg-overlay"></div>
+    <div class="text-overlay"></div>
+
+    <!-- FLOATING TEXT -->
+    <div class="floating-text text1">BOLD</div>
+    <div class="floating-text text2">AUTHENTIC</div>
+    <div class="floating-text text3">ENERGY</div>
+    <div class="floating-text text4">VIBE</div>
+
+    <!-- LOGO -->
+    <div class="logo">
+        <img src="/assets/images/images.webp">
+    </div>
+
+    <!-- PRODUCTS -->
+    <img src="/assets/images/Kibao Logo.pdf.png" class="product product-right">
+    <img src="/assets/images/Kibao Gin Logo.png" class="product product-left">
+
+    <!-- CONTENT -->
+    <div class="landing-container">
+        <h1 class="headline">
+            <span class="line primary">STORY ZA.</span>
+            <span class="line highlight">GEN MORE.</span>
+        </h1>
+
+        <p class="subtext">
+            This is more than a drink.<br>
+            <span>Your identity. Your crew. Your moment.</span>
+        </p>
+
+        <button id="ctaBtn" class="cta">
+            Start Your Story
+        </button>
+    </div>
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+let sessionToken = null;
+
+async function startSession() {
+    try {
+        const res = await fetch("/api/start-session", { method: "POST" });
+        const data = await res.json();
+        sessionToken = data.session_token;
+        localStorage.setItem("sessionToken", sessionToken);
+    } catch (err) {
+        console.error(err);
+    }
+}
+
+async function track(event_type, event_data = {}) {
+    try {
+        if (!sessionToken) return;
+
+        await fetch("/api/track", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                session_token: sessionToken,
+                event_type,
+                page: window.location.pathname,
+                event_data
+            })
+        });
+    } catch {}
+}
+
+window.addEventListener("load", async () => {
+
+    const loader = document.getElementById("loader");
+    const main = document.getElementById("main-content");
+
+    setTimeout(() => {
+
+        loader.classList.add("hide");
+        main.classList.add("show");
+
+        document.body.style.overflow = "auto";
+
+    }, 800);
+
+    await startSession();
+    track("page_view");
+
+    document.getElementById("ctaBtn").addEventListener("click", async () => {
+
+        track("cta_click", { action: "start_story" });
+
+        if (!sessionToken) await startSession();
+
+        window.location.href = "/experience";
+    });
+});
+</script>
+
+</body>
+</html>

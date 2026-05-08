@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Kibao Story</title>
+
+<link rel="stylesheet" href="/assets/css/result.css">
+<link rel="icon" href="/assets/images/images.webp">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- FINAL POSTER ONLY -->
+    <div class="poster" id="poster">
+        <img id="finalImage" class="final-image" />
+    </div>
+
+    <!-- ACTIONS -->
+    <button class="share-btn" onclick="sharePoster()">Share Story</button>
+
+    <div class="actions">
+        <button onclick="downloadPoster()">Download</button>
+        <button onclick="restart()">Restart</button>
+    </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="/assets/js/result.js"></script>
+
+</body>
+</html>

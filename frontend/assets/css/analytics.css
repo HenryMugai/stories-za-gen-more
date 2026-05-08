@@ -1,0 +1,327 @@
+/* ================= BASE ================= */
+body.analytics-page {
+    font-family: 'Poppins', sans-serif;
+    background: #f7f9fc;
+    color: #222;
+}
+
+/* ================= HEADER (SAFE) ================= */
+.top-nav {
+    position: sticky;
+    top: 0;
+    background: white;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    z-index: 10;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-logo {
+    height: 28px;
+}
+
+.nav-title {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: #555;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.nav-links a.active {
+    color: #EE2737;
+    font-weight: 600;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logout-btn {
+    background: #EE2737;
+    padding: 6px 12px;
+    border-radius: 20px;
+    text-decoration: none;
+    color: white;
+    font-size: 12px;
+}
+
+/* ================= MOBILE NAV ================= */
+.menu-toggle {
+    display: none;
+    font-size: 20px;
+    background: none;
+    border: none;
+}
+
+.mobile-menu {
+    display: none;
+    flex-direction: column;
+    background: white;
+    padding: 10px 16px;
+    border-bottom: 1px solid #eee;
+}
+
+.mobile-menu a {
+    padding: 10px 0;
+    text-decoration: none;
+    color: #555;
+}
+
+.mobile-menu.show {
+    display: flex;
+}
+
+/* ================= MAIN ================= */
+.analytics-container {
+    padding: 24px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* ================= HEADER TEXT ================= */
+.header-block h1 {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.header-block p {
+    color: #777;
+    margin-top: 5px;
+}
+
+/* ================= KPI ================= */
+.kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 25px 0;
+}
+
+.kpi {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    border-top: 4px solid transparent;
+    border-image: linear-gradient(to right, #EE2737, #2b6cff);
+    border-image-slice: 1;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    transition: all 0.25s ease;
+}
+
+.kpi:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.08);
+}
+
+.kpi.highlight {
+    background: linear-gradient(135deg, #EE2737, #2b6cff);
+    color: white;
+    border: none;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+.kpi h2 {
+    font-size: 26px;
+    margin-bottom: 6px;
+}
+
+.kpi p {
+    font-size: 13px;
+    color: #777;
+}
+
+.kpi.highlight p {
+    color: rgba(255,255,255,0.85);
+}
+
+/* ================= INSIGHT PANEL ================= */
+.insight-box {
+    background: linear-gradient(135deg, #0d0d0d, #1a1a1a);
+    padding: 24px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.insight-box::after {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255,255,255,0.08), transparent);
+    top: -50px;
+    right: -50px;
+}
+
+.insight h3 {
+    color: white;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.insight p {
+    font-size: 14px;
+    color: #ccc;
+    margin-bottom: 6px;
+}
+
+.insight .good {
+    color: #4caf50;
+    font-weight: 500;
+}
+
+.insight .warn {
+    color: #ff9800;
+    font-weight: 500;
+}
+
+/* ================= SECTION ================= */
+.section {
+    background: white;
+    padding: 22px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+}
+
+.section-head h2 {
+    margin-bottom: 5px;
+    font-size: 18px;
+}
+
+.section-head p {
+    color: #777;
+    font-size: 13px;
+}
+
+/* ================= STEP BREAKDOWN ================= */
+.step-list {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.step-item {
+    display: grid;
+    grid-template-columns: 1.6fr 3fr 1fr;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    transition: 0.2s ease;
+}
+
+.step-item:hover {
+    background: rgba(0,0,0,0.02);
+}
+
+.step-left {
+    display: flex;
+    flex-direction: column;
+}
+
+.step-left h4 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.step-left span {
+    font-size: 12px;
+    color: #777;
+}
+
+/* ================= BAR ================= */
+.step-bar {
+    background: #eee;
+    height: 10px;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+}
+
+.step-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #EE2737, #2b6cff);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+/* ================= RIGHT ================= */
+.step-right {
+    text-align: right;
+}
+
+.step-right strong {
+    font-size: 14px;
+    display: block;
+}
+
+.step-right small {
+    font-size: 11px;
+    color: #888;
+}
+
+/* ================= CHART ================= */
+canvas {
+    margin-top: 25px;
+    background: transparent;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+
+    .nav-links {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .kpi-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .step-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .step-right {
+        text-align: left;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .kpi-row {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-container {
+        padding: 16px;
+    }
+}
